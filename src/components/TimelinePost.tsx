@@ -156,28 +156,30 @@ const TimelinePost: FC<Props> = ({ post, queryKey, isPinned }) => {
           <div className="min-w-0 flex-1 justify-center">
             <div className="mb-0.5">
               <div className="flex items-start justify-between">
-                <div className="flex min-w-0 gap-x-1 *:relative">
+                <div className="min-w-0 sm:flex sm:gap-x-1">
                   <Link
                     to={`/users/${post.author.id}`}
-                    className="truncate font-bold hover:underline"
+                    className="relative max-w-max flex-1 truncate font-bold hover:underline"
                   >
                     {post.author.name}
                   </Link>
-                  <Link
-                    to={`/users/${post.author.id}`}
-                    className="truncate text-gray-500 dark:text-gray-400"
-                  >
-                    @{post.author.username}
-                  </Link>
-                  <span className="text-gray-500 dark:text-gray-400">·</span>
-                  <Link
-                    to={`/posts/${post.id}`}
-                    className="text-gray-500 hover:underline dark:text-gray-400"
-                  >
-                    <time dateTime={post.createdAt}>
-                      {formatTimestamp(post.createdAt)}
-                    </time>
-                  </Link>
+                  <div className="flex gap-x-1 *:relative sm:contents">
+                    <Link
+                      to={`/users/${post.author.id}`}
+                      className="max-w-max flex-1 truncate text-gray-500 dark:text-gray-400"
+                    >
+                      @{post.author.username}
+                    </Link>
+                    <div className="text-gray-500 dark:text-gray-400">·</div>
+                    <Link
+                      to={`/posts/${post.id}`}
+                      className="text-gray-500 hover:underline dark:text-gray-400"
+                    >
+                      <time dateTime={post.createdAt}>
+                        {formatTimestamp(post.createdAt)}
+                      </time>
+                    </Link>
+                  </div>
                 </div>
                 <PostActions post={post} />
               </div>

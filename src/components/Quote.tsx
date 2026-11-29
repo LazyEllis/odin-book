@@ -38,17 +38,17 @@ const Quote: FC<Props> = ({ post }) => (
             </div>
             <Link
               to={`/users/${post.author.id}`}
-              className="truncate font-bold hover:underline"
+              className="max-w-max flex-1 truncate font-bold hover:underline"
             >
               {post.author.name}
             </Link>
             <Link
               to={`/users/${post.author.id}`}
-              className="truncate text-gray-500 dark:text-gray-400"
+              className="max-w-max flex-1 truncate text-gray-500 dark:text-gray-400"
             >
               @{post.author.username}
             </Link>
-            <span className="text-gray-500 dark:text-gray-400">·</span>
+            <div className="text-gray-500 dark:text-gray-400">·</div>
             <Link
               to={`/posts/${post.id}`}
               className="text-gray-500 hover:underline dark:text-gray-400"
