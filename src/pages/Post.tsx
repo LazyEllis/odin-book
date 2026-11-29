@@ -157,7 +157,7 @@ const Post = () => {
               </Link>
             </div>
             <div>
-              <div className="flex h-10 min-h-7.5 justify-between gap-x-1 border-t border-black/10 px-1 dark:border-white/20">
+              <div className="flex h-10 min-h-7.5 border-t border-black/10 px-1 dark:border-white/20">
                 <PostInteractions
                   post={post}
                   onRepostToggle={handleRepostToggle}

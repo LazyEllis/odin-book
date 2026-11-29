@@ -32,144 +32,155 @@ const PostInteractions: FC<Props> = (props) => {
 
   return (
     <>
-      <button
-        onClick={handleReplyToggle}
-        aria-label={`${post._count.replies} ${post._count.replies === 1 ? "reply" : "replies"}. Reply`}
-        className="group hover:text-reply flex min-h-5 cursor-pointer justify-center overflow-visible text-gray-500 dark:text-gray-400"
-      >
-        <div className="flex min-w-0 items-center justify-start wrap-break-word whitespace-nowrap">
-          <div className="relative inline-flex">
-            <div className="group-hover:bg-reply/10 absolute inset-0 -m-2 inline-flex rounded-full"></div>
-            <ChatBubbleOvalLeftIcon
-              className={classNames(
-                "text-current",
-                props.isTimelinePost ? "size-4.75" : "size-5.75",
-              )}
-            />
-          </div>
-          {post._count.replies > 0 && (
-            <div className="inline-flex overflow-hidden pl-1 text-sm">
-              {post._count.replies}
+      <div className="flex flex-1 justify-start">
+        <button
+          onClick={handleReplyToggle}
+          aria-label={`${post._count.replies} ${post._count.replies === 1 ? "reply" : "replies"}. Reply`}
+          className="group hover:text-reply flex min-h-5 cursor-pointer justify-center overflow-visible text-gray-500 dark:text-gray-400"
+        >
+          <div className="flex min-w-0 items-center justify-start wrap-break-word whitespace-nowrap">
+            <div className="relative inline-flex">
+              <div className="group-hover:bg-reply/10 absolute inset-0 -m-2 inline-flex rounded-full"></div>
+              <ChatBubbleOvalLeftIcon
+                className={classNames(
+                  "text-current",
+                  props.isTimelinePost ? "size-4.75" : "size-5.75",
+                )}
+              />
             </div>
-          )}
-        </div>
-      </button>
+            {post._count.replies > 0 && (
+              <div className="inline-flex overflow-hidden pl-1 text-sm">
+                {post._count.replies}
+              </div>
+            )}
+          </div>
+        </button>
+      </div>
 
-      <Menu as="div" className="relative self-center">
-        <MenuButton
-          aria-label={`${post._count.reposts} ${post._count.reposts === 1 ? "repost" : "reposts"}. Repost`}
+      <div className="flex flex-1 justify-start">
+        <Menu as="div" className="relative self-center">
+          <MenuButton
+            aria-label={`${post._count.reposts} ${post._count.reposts === 1 ? "repost" : "reposts"}. Repost`}
+            className={classNames(
+              "group hover:text-repost flex min-h-5 cursor-pointer justify-center overflow-visible",
+              post.interactionStatus.isReposted
+                ? "text-repost"
+                : "text-gray-500 dark:text-gray-400",
+            )}
+          >
+            <div className="flex min-w-0 items-center justify-start wrap-break-word whitespace-nowrap">
+              <div className="relative inline-flex">
+                <div className="group-hover:bg-repost/10 absolute inset-0 -m-2 inline-flex rounded-full"></div>
+                <ArrowPathRoundedSquareIcon
+                  className={classNames(
+                    props.isTimelinePost ? "size-4.75" : "size-5.75",
+                  )}
+                />
+              </div>
+              {post._count.reposts > 0 && (
+                <div className="inline-flex overflow-hidden pl-1 text-sm">
+                  {post._count.reposts}
+                </div>
+              )}
+            </div>
+          </MenuButton>
+          <MenuItems
+            transition
+            className={classNames(
+              "absolute right-0 z-50 mt-0.5 rounded-md bg-white py-2 shadow-lg outline-1 outline-gray-900/5 transition data-closed:scale-95 data-closed:transform data-closed:opacity-0 data-enter:duration-100 data-enter:ease-out data-leave:duration-75 data-leave:ease-in dark:bg-neutral-900 dark:shadow-none dark:-outline-offset-1 dark:outline-white/10",
+              post.interactionStatus.isReposted ? "w-38" : "w-32",
+            )}
+          >
+            <MenuItem>
+              <button
+                onClick={props.onRepostToggle}
+                disabled={props.isRepostPending}
+                className="flex w-full cursor-pointer items-center px-3 py-1 text-sm/6 font-bold text-gray-900 data-focus:bg-gray-50 data-focus:outline-hidden dark:text-white dark:data-focus:bg-white/5"
+              >
+                <ArrowPathRoundedSquareIcon
+                  aria-hidden="true"
+                  className="mr-3 size-4.75"
+                />
+                {post.interactionStatus.isReposted ? "Undo Repost" : "Repost"}
+              </button>
+            </MenuItem>
+            <MenuItem>
+              <button
+                onClick={handleQuoteToggle}
+                className="flex w-full cursor-pointer items-center px-3 py-1 text-sm/6 font-bold text-gray-900 data-focus:bg-gray-50 data-focus:outline-hidden dark:text-white dark:data-focus:bg-white/5"
+              >
+                <PencilSquareIcon
+                  aria-hidden="true"
+                  className="mr-3 size-4.75"
+                />
+                Quote
+              </button>
+            </MenuItem>
+          </MenuItems>
+        </Menu>
+      </div>
+
+      <div className="flex flex-1 justify-start">
+        <button
+          onClick={props.onLikeToggle}
+          disabled={props.isLikePending}
+          aria-label={`${post._count.likes} ${post._count.likes === 1 ? "like" : "likes"}. Like`}
           className={classNames(
-            "group hover:text-repost flex min-h-5 cursor-pointer justify-center overflow-visible",
-            post.interactionStatus.isReposted
-              ? "text-repost"
+            "group hover:text-like flex min-h-5 cursor-pointer justify-center overflow-visible",
+            post.interactionStatus.isLiked
+              ? "text-like"
               : "text-gray-500 dark:text-gray-400",
           )}
         >
           <div className="flex min-w-0 items-center justify-start wrap-break-word whitespace-nowrap">
             <div className="relative inline-flex">
-              <div className="group-hover:bg-repost/10 absolute inset-0 -m-2 inline-flex rounded-full"></div>
-              <ArrowPathRoundedSquareIcon
+              <div className="group-hover:bg-like/10 absolute inset-0 -m-2 inline-flex rounded-full"></div>
+              <HeartIcon
                 className={classNames(
                   props.isTimelinePost ? "size-4.75" : "size-5.75",
+                  post.interactionStatus.isLiked && "fill-like",
                 )}
               />
             </div>
-            {post._count.reposts > 0 && (
+            {post._count.likes > 0 && (
               <div className="inline-flex overflow-hidden pl-1 text-sm">
-                {post._count.reposts}
+                {post._count.likes}
               </div>
             )}
           </div>
-        </MenuButton>
-        <MenuItems
-          transition
+        </button>
+      </div>
+
+      <div className="flex flex-1 justify-start">
+        <button
+          onClick={props.onBookmarkToggle}
+          disabled={props.isBookmarkPending}
+          aria-label={`${post._count.bookmarks} ${post._count.bookmarks === 1 ? "bookmark" : "bookmarks"}. Bookmark`}
           className={classNames(
-            "absolute right-0 z-50 mt-0.5 rounded-md bg-white py-2 shadow-lg outline-1 outline-gray-900/5 transition data-closed:scale-95 data-closed:transform data-closed:opacity-0 data-enter:duration-100 data-enter:ease-out data-leave:duration-75 data-leave:ease-in dark:bg-neutral-900 dark:shadow-none dark:-outline-offset-1 dark:outline-white/10",
-            post.interactionStatus.isReposted ? "w-38" : "w-32",
+            "group hover:text-bookmark flex min-h-5 cursor-pointer justify-center overflow-visible",
+            post.interactionStatus.isBookmarked
+              ? "text-bookmark"
+              : "text-gray-500 dark:text-gray-400",
           )}
         >
-          <MenuItem>
-            <button
-              onClick={props.onRepostToggle}
-              disabled={props.isRepostPending}
-              className="flex w-full cursor-pointer items-center px-3 py-1 text-sm/6 font-bold text-gray-900 data-focus:bg-gray-50 data-focus:outline-hidden dark:text-white dark:data-focus:bg-white/5"
-            >
-              <ArrowPathRoundedSquareIcon
-                aria-hidden="true"
-                className="mr-3 size-4.75"
+          <div className="flex min-w-0 items-center justify-start wrap-break-word whitespace-nowrap">
+            <div className="relative inline-flex">
+              <div className="group-hover:bg-bookmark/10 absolute inset-0 -m-2 inline-flex rounded-full"></div>
+              <BookmarkIcon
+                className={classNames(
+                  props.isTimelinePost ? "size-4.75" : "size-5.75",
+                  post.interactionStatus.isBookmarked && "fill-bookmark",
+                )}
               />
-              {post.interactionStatus.isReposted ? "Undo Repost" : "Repost"}
-            </button>
-          </MenuItem>
-          <MenuItem>
-            <button
-              onClick={handleQuoteToggle}
-              className="flex w-full cursor-pointer items-center px-3 py-1 text-sm/6 font-bold text-gray-900 data-focus:bg-gray-50 data-focus:outline-hidden dark:text-white dark:data-focus:bg-white/5"
-            >
-              <PencilSquareIcon aria-hidden="true" className="mr-3 size-4.75" />
-              Quote
-            </button>
-          </MenuItem>
-        </MenuItems>
-      </Menu>
-
-      <button
-        onClick={props.onLikeToggle}
-        disabled={props.isLikePending}
-        aria-label={`${post._count.likes} ${post._count.likes === 1 ? "like" : "likes"}. Like`}
-        className={classNames(
-          "group hover:text-like flex min-h-5 cursor-pointer justify-center overflow-visible",
-          post.interactionStatus.isLiked
-            ? "text-like"
-            : "text-gray-500 dark:text-gray-400",
-        )}
-      >
-        <div className="flex min-w-0 items-center justify-start wrap-break-word whitespace-nowrap">
-          <div className="relative inline-flex">
-            <div className="group-hover:bg-like/10 absolute inset-0 -m-2 inline-flex rounded-full"></div>
-            <HeartIcon
-              className={classNames(
-                props.isTimelinePost ? "size-4.75" : "size-5.75",
-                post.interactionStatus.isLiked && "fill-like",
-              )}
-            />
-          </div>
-          {post._count.likes > 0 && (
-            <div className="inline-flex overflow-hidden pl-1 text-sm">
-              {post._count.likes}
             </div>
-          )}
-        </div>
-      </button>
-
-      <button
-        onClick={props.onBookmarkToggle}
-        disabled={props.isBookmarkPending}
-        aria-label={`${post._count.bookmarks} ${post._count.bookmarks === 1 ? "bookmark" : "bookmarks"}. Bookmark`}
-        className={classNames(
-          "group hover:text-bookmark flex min-h-5 cursor-pointer justify-center overflow-visible",
-          post.interactionStatus.isBookmarked
-            ? "text-bookmark"
-            : "text-gray-500 dark:text-gray-400",
-        )}
-      >
-        <div className="flex min-w-0 items-center justify-start wrap-break-word whitespace-nowrap">
-          <div className="relative inline-flex">
-            <div className="group-hover:bg-bookmark/10 absolute inset-0 -m-2 inline-flex rounded-full"></div>
-            <BookmarkIcon
-              className={classNames(
-                props.isTimelinePost ? "size-4.75" : "size-5.75",
-                post.interactionStatus.isBookmarked && "fill-bookmark",
-              )}
-            />
+            {post._count.bookmarks > 0 && (
+              <div className="inline-flex overflow-hidden pl-1 text-sm">
+                {post._count.bookmarks}
+              </div>
+            )}
           </div>
-          {post._count.bookmarks > 0 && (
-            <div className="inline-flex overflow-hidden pl-1 text-sm">
-              {post._count.bookmarks}
-            </div>
-          )}
-        </div>
-      </button>
+        </button>
+      </div>
     </>
   );
 };

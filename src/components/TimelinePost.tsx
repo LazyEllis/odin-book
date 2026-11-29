@@ -186,7 +186,7 @@ const TimelinePost: FC<Props> = ({ post, queryKey, isPinned }) => {
             </div>
             <span className="relative">{post.text}</span>
             {post.quotedPost && <Quote post={post.quotedPost} />}
-            <div className="mt-3 flex justify-between gap-x-1">
+            <div className="mt-3 flex">
               <PostInteractions
                 post={post}
                 onRepostToggle={handleRepostToggle}
