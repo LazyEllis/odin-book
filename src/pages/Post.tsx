@@ -145,16 +145,25 @@ const Post = () => {
           <div>
             <div className="mt-3">{post.text}</div>
             {post.quotedPost && <Quote post={post.quotedPost} />}
-            <div className="my-4">
-              <Link
-                to={`/posts/${post.id}`}
-                className="text-gray-500 hover:underline dark:text-gray-400"
-              >
+            <div className="my-4 text-gray-500 dark:text-gray-400">
+              <Link to={`/posts/${post.id}`} className="hover:underline">
                 <time dateTime={post.createdAt}>
                   {format(post.createdAt, "h:mm a")} ·{" "}
                   {format(post.createdAt, "MMM d, y")}
                 </time>
-              </Link>
+              </Link>{" "}
+              ·{" "}
+              {post.repliedTo && (
+                <span className="relative max-w-max text-gray-500 dark:text-gray-400">
+                  Replying to{" "}
+                  <Link
+                    to={`/posts/${post.repliedTo.id}`}
+                    className="text-primary hover:underline"
+                  >
+                    @{post.repliedTo.author.username}
+                  </Link>
+                </span>
+              )}
             </div>
             <div>
               <div className="flex h-10 min-h-7.5 border-t border-black/10 px-1 dark:border-white/20">

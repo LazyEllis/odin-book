@@ -21,9 +21,10 @@ interface Props {
   post: PostPublic;
   queryKey: QueryKey<PostPublic[]>;
   isPinned?: boolean;
+  inReplyList?: boolean;
 }
 
-const TimelinePost: FC<Props> = ({ post, queryKey, isPinned }) => {
+const TimelinePost: FC<Props> = ({ post, queryKey, isPinned, inReplyList }) => {
   const queryClient = useQueryClient();
 
   const repostMutation = useMutation({
@@ -156,30 +157,43 @@ const TimelinePost: FC<Props> = ({ post, queryKey, isPinned }) => {
           <div className="min-w-0 flex-1 justify-center">
             <div className="mb-0.5">
               <div className="flex items-start justify-between">
-                <div className="min-w-0 sm:flex sm:gap-x-1">
-                  <Link
-                    to={`/users/${post.author.id}`}
-                    className="relative max-w-max flex-1 truncate font-bold hover:underline"
-                  >
-                    {post.author.name}
-                  </Link>
-                  <div className="flex gap-x-1 *:relative sm:contents">
+                <div className="min-w-0">
+                  <div className="sm:flex sm:gap-x-1">
                     <Link
                       to={`/users/${post.author.id}`}
-                      className="max-w-max flex-1 truncate text-gray-500 dark:text-gray-400"
+                      className="relative max-w-max flex-1 truncate font-bold hover:underline"
                     >
-                      @{post.author.username}
+                      {post.author.name}
                     </Link>
-                    <div className="text-gray-500 dark:text-gray-400">·</div>
-                    <Link
-                      to={`/posts/${post.id}`}
-                      className="text-gray-500 hover:underline dark:text-gray-400"
-                    >
-                      <time dateTime={post.createdAt}>
-                        {formatTimestamp(post.createdAt)}
-                      </time>
-                    </Link>
+                    <div className="flex gap-x-1 text-gray-500 *:relative sm:contents dark:text-gray-400">
+                      <Link
+                        to={`/users/${post.author.id}`}
+                        className="max-w-max flex-1 truncate"
+                      >
+                        @{post.author.username}
+                      </Link>
+                      <div>·</div>
+                      <Link
+                        to={`/posts/${post.id}`}
+                        className="hover:underline"
+                      >
+                        <time dateTime={post.createdAt}>
+                          {formatTimestamp(post.createdAt)}
+                        </time>
+                      </Link>
+                    </div>
                   </div>
+                  {post.repliedTo && !inReplyList && (
+                    <div className="relative max-w-max text-gray-500 dark:text-gray-400">
+                      Replying to{" "}
+                      <Link
+                        to={`/posts/${post.repliedTo.id}`}
+                        className="text-primary hover:underline"
+                      >
+                        @{post.repliedTo.author.username}
+                      </Link>
+                    </div>
+                  )}
                 </div>
                 <PostActions post={post} />
               </div>

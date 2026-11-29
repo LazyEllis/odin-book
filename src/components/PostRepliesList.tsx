@@ -21,7 +21,7 @@ const PostRepliesList: FC<Props> = ({
   if (error) return <div>{error.message}</div>;
 
   return replies?.map((reply) => (
-    <TimelinePost post={reply} queryKey={queryKey} key={reply.id} />
+    <TimelinePost post={reply} queryKey={queryKey} inReplyList key={reply.id} />
   ));
 };
 
