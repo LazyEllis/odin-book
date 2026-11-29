@@ -3,6 +3,7 @@ import type { PostPublic, UserPublic } from "../interfaces/api";
 import { pastTense } from "../utils/format";
 import TimelinePost from "./TimelinePost";
 import type { QueryKey } from "../interfaces/props";
+import { useLocation } from "react-router";
 
 interface IComponentProps {
   isPending: boolean;
@@ -21,7 +22,18 @@ const ProfilePostList: FC<IComponentProps> = ({
   user,
   isCurrentUser,
 }) => {
+  const location = useLocation();
   const resource = String(queryKey[queryKey.length - 1]);
+
+  const isProfilePage = location.pathname === `/users/${user.id}`;
+
+  const orderedPosts = isProfilePage
+    ? posts?.toSorted(
+        (a, b) =>
+          Number(b.id === user.pinnedPostId) -
+          Number(a.id === user.pinnedPostId),
+      )
+    : posts;
 
   if (isPending) return <div>Loading...</div>;
 
@@ -41,8 +53,13 @@ const ProfilePostList: FC<IComponentProps> = ({
       </div>
     );
 
-  return posts?.map((post) => (
-    <TimelinePost post={post} queryKey={queryKey} key={post.id} />
+  return orderedPosts?.map((post) => (
+    <TimelinePost
+      post={post}
+      queryKey={queryKey}
+      isPinned={isProfilePage && user.pinnedPostId === post.id}
+      key={post.id}
+    />
   ));
 };
 

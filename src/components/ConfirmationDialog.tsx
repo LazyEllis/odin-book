@@ -8,7 +8,7 @@ import {
   DialogTitle,
 } from "@headlessui/react";
 import { deletePost, pinPost, unpinPost } from "../lib/api-client";
-import { currentUserOptions } from "../utils/query-options";
+import { currentUserOptions, getUserOptions } from "../utils/query-options";
 import {
   classNames,
   continuousTense,
@@ -36,6 +36,7 @@ const PostConfirmationDialog: FC<Props> = ({
   const queryClient = useQueryClient();
 
   const { data: currentUser } = useQuery(currentUserOptions);
+  const userOptions = getUserOptions(Number(currentUser?.id));
 
   const deleteMutation = useMutation({
     mutationFn: deletePost,
@@ -50,6 +51,9 @@ const PostConfirmationDialog: FC<Props> = ({
     onSuccess: () => {
       onClose();
       queryClient.setQueryData(currentUserOptions.queryKey, (user) =>
+        user ? { ...user, pinnedPostId: isPostPinned ? null : postId } : user,
+      );
+      queryClient.setQueryData(userOptions.queryKey, (user) =>
         user ? { ...user, pinnedPostId: isPostPinned ? null : postId } : user,
       );
     },

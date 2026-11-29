@@ -1,6 +1,7 @@
 import type { FC } from "react";
 import { Link } from "react-router";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { MapPinIcon } from "@heroicons/react/24/solid";
 import type { PostPublic } from "../interfaces/api";
 import type { QueryKey } from "../interfaces/props";
 import { formatTimestamp } from "../utils/format";
@@ -19,9 +20,10 @@ import Quote from "./Quote";
 interface Props {
   post: PostPublic;
   queryKey: QueryKey<PostPublic[]>;
+  isPinned?: boolean;
 }
 
-const TimelinePost: FC<Props> = ({ post, queryKey }) => {
+const TimelinePost: FC<Props> = ({ post, queryKey, isPinned }) => {
   const queryClient = useQueryClient();
 
   const repostMutation = useMutation({
@@ -124,63 +126,76 @@ const TimelinePost: FC<Props> = ({ post, queryKey }) => {
         to={`/posts/${post.id}`}
         className="absolute inset-0"
       ></Link>
-      <article className="flex px-4 py-3">
-        <div className="mr-2 shrink-0 grow-0 basis-10 items-center">
-          <Link
-            aria-hidden
-            tabIndex={-1}
-            to={`/users/${post.author.id}`}
-            className="focus-visible:outline-primary relative block w-fit rounded-full focus-visible:outline-2 focus-visible:outline-offset-2"
-          >
-            <img
-              alt={`@${post.author.username}`}
-              src={post.author.profileImageUrl}
-              className="size-10 cursor-pointer rounded-full bg-gray-800 outline -outline-offset-1 outline-white/10"
-            />
-          </Link>
-        </div>
-        <div className="min-w-0 flex-1 justify-center">
-          <div className="mb-0.5">
-            <div className="flex items-start justify-between">
-              <div className="flex min-w-0 gap-x-1 *:relative">
-                <Link
-                  to={`/users/${post.author.id}`}
-                  className="truncate font-bold hover:underline"
-                >
-                  {post.author.name}
-                </Link>
-                <Link
-                  to={`/users/${post.author.id}`}
-                  className="truncate text-gray-500 dark:text-gray-400"
-                >
-                  @{post.author.username}
-                </Link>
-                <span className="text-gray-500 dark:text-gray-400">·</span>
-                <Link
-                  to={`/posts/${post.id}`}
-                  className="text-gray-500 hover:underline dark:text-gray-400"
-                >
-                  <time dateTime={post.createdAt}>
-                    {formatTimestamp(post.createdAt)}
-                  </time>
-                </Link>
-              </div>
-              <PostActions post={post} />
-            </div>
+      <article className="px-4 py-3">
+        {isPinned && (
+          <div className="flex max-w-full items-center gap-2 font-bold text-gray-500 dark:text-gray-400">
+            <span
+              className="flex w-10 shrink-0 justify-end"
+              aria-hidden="false"
+            >
+              <MapPinIcon className="size-4" />
+            </span>
+            <span className="text-sm">Pinned</span>
           </div>
-          <span className="relative">{post.text}</span>
-          {post.quotedPost && <Quote post={post.quotedPost} />}
-          <div className="mt-3 flex justify-between gap-x-1">
-            <PostInteractions
-              post={post}
-              onRepostToggle={handleRepostToggle}
-              onLikeToggle={handleLikeToggle}
-              onBookmarkToggle={handleBookmarkToggle}
-              isRepostPending={repostMutation.isPending}
-              isLikePending={likeMutation.isPending}
-              isBookmarkPending={bookmarkMutation.isPending}
-              isTimelinePost
-            />
+        )}
+        <div className="flex">
+          <div className="mr-2 shrink-0 grow-0 basis-10 items-center">
+            <Link
+              aria-hidden
+              tabIndex={-1}
+              to={`/users/${post.author.id}`}
+              className="focus-visible:outline-primary relative block w-fit rounded-full focus-visible:outline-2 focus-visible:outline-offset-2"
+            >
+              <img
+                alt={`@${post.author.username}`}
+                src={post.author.profileImageUrl}
+                className="size-10 cursor-pointer rounded-full bg-gray-800 outline -outline-offset-1 outline-white/10"
+              />
+            </Link>
+          </div>
+          <div className="min-w-0 flex-1 justify-center">
+            <div className="mb-0.5">
+              <div className="flex items-start justify-between">
+                <div className="flex min-w-0 gap-x-1 *:relative">
+                  <Link
+                    to={`/users/${post.author.id}`}
+                    className="truncate font-bold hover:underline"
+                  >
+                    {post.author.name}
+                  </Link>
+                  <Link
+                    to={`/users/${post.author.id}`}
+                    className="truncate text-gray-500 dark:text-gray-400"
+                  >
+                    @{post.author.username}
+                  </Link>
+                  <span className="text-gray-500 dark:text-gray-400">·</span>
+                  <Link
+                    to={`/posts/${post.id}`}
+                    className="text-gray-500 hover:underline dark:text-gray-400"
+                  >
+                    <time dateTime={post.createdAt}>
+                      {formatTimestamp(post.createdAt)}
+                    </time>
+                  </Link>
+                </div>
+                <PostActions post={post} />
+              </div>
+            </div>
+            <span className="relative">{post.text}</span>
+            {post.quotedPost && <Quote post={post.quotedPost} />}
+            <div className="mt-3 flex justify-between gap-x-1">
+              <PostInteractions
+                post={post}
+                onRepostToggle={handleRepostToggle}
+                onLikeToggle={handleLikeToggle}
+                onBookmarkToggle={handleBookmarkToggle}
+                isRepostPending={repostMutation.isPending}
+                isLikePending={likeMutation.isPending}
+                isBookmarkPending={bookmarkMutation.isPending}
+                isTimelinePost
+              />
+            </div>
           </div>
         </div>
       </article>
