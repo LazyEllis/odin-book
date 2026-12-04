@@ -63,6 +63,15 @@ export const deletePost = (postId: number): Promise<void> =>
 export const getPostReplies = (postId: number): Promise<PostPublic[]> =>
   request(`/posts/${postId}/replies`);
 
+export const getPostQuotes = (postId: number): Promise<PostPublic[]> =>
+  request(`/posts/${postId}/quotes`);
+
+export const getPostReposters = (postId: number): Promise<UserPublic[]> =>
+  request(`/posts/${postId}/reposted_by`);
+
+export const getPostLikers = (postId: number): Promise<UserPublic[]> =>
+  request(`/posts/${postId}/liking_users`);
+
 export const repostPost = (postId: number): Promise<void> =>
   request(`/users/me/reposts/${postId}`, { method: "PUT" });
 
