@@ -4,7 +4,10 @@ import {
   getCurrentUser,
   getCurrentUserLikes,
   getPostById,
+  getPostLikers,
+  getPostQuotes,
   getPostReplies,
+  getPostReposters,
   getUserById,
   getUserFollowers,
   getUserFollowing,
@@ -77,6 +80,23 @@ export const getRepliesOptions = (postId: number) =>
     queryKey: ["posts", postId, "replies"],
     queryFn: () => getPostReplies(postId),
   });
+
+export const getQuotesOptions = (postId: number) =>
+  queryOptions({
+    queryKey: ["posts", postId, "quotes"],
+    queryFn: () => getPostQuotes(postId),
+  });
+
+export const getPostEngagersOptions = (postId: number, path: string) =>
+  path === `/posts/${postId}/reposts`
+    ? queryOptions({
+        queryKey: ["posts", postId, "repostedBy"],
+        queryFn: () => getPostReposters(postId),
+      })
+    : queryOptions({
+        queryKey: ["posts", postId, "likingUsers"],
+        queryFn: () => getPostLikers(postId),
+      });
 
 export const getHistoryPostsOptions = (path: string) =>
   queryOptions({

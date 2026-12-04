@@ -1,5 +1,6 @@
 import { Navigate, type RouteObject } from "react-router";
 import AppLayout from "./components/AppLayout";
+import PostActivity from "./components/PostActivity";
 import SignUp from "./pages/SignUp";
 import SignIn from "./pages/SignIn";
 import Home from "./pages/Home";
@@ -8,6 +9,8 @@ import History from "./pages/History";
 import Users from "./pages/Users";
 import Follows from "./pages/Follows";
 import Post from "./pages/Post";
+import PostQuotes from "./pages/PostQuotes";
+import PostEngagers from "./pages/PostEngagers";
 
 const routes = (isAuth: boolean): RouteObject[] => [
   {
@@ -22,6 +25,15 @@ const routes = (isAuth: boolean): RouteObject[] => [
       { path: "/users/:userId/following", element: <Follows /> },
       { path: "/users/:userId/followers", element: <Follows /> },
       { path: "/posts/:postId", element: <Post /> },
+      {
+        path: "/posts/:postId",
+        element: <PostActivity />,
+        children: [
+          { path: "quotes", element: <PostQuotes /> },
+          { path: "reposts", element: <PostEngagers /> },
+          { path: "likes", element: <PostEngagers /> },
+        ],
+      },
       { path: "/history", element: <History /> },
       { path: "/history/likes", element: <History /> },
     ],
