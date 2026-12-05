@@ -7,7 +7,7 @@ describe("getConfirmationContent", () => {
       title: "Delete post?",
       message:
         "This can't be undone and it will be removed from your profile, the timeline of any accounts that follow you, and from search results.",
-      button: "Delete",
+      action: "Delete",
     });
   });
 
@@ -16,7 +16,7 @@ describe("getConfirmationContent", () => {
       title: "Pin post to profile?",
       message:
         "This will appear at the top of your profile and replace any previously pinned post.",
-      button: "Pin",
+      action: "Pin",
     });
   });
 
@@ -25,7 +25,7 @@ describe("getConfirmationContent", () => {
       title: "Unpin post from profile?",
       message:
         "This will no longer appear automatically at the top of your profile.",
-      button: "Unpin",
+      action: "Unpin",
     });
   });
 });
