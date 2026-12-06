@@ -1,7 +1,8 @@
 import { Navigate, type RouteObject } from "react-router";
 import AppLayout from "./components/AppLayout";
-import PostActivityLayout from "./components/PostActivityLayout";
+import AuthLayout from "./components/AuthLayout";
 import ProfileLayout from "./components/ProfileLayout";
+import PostActivityLayout from "./components/PostActivityLayout";
 import SignUp from "./pages/SignUp";
 import SignIn from "./pages/SignIn";
 import Home from "./pages/Home";
@@ -50,12 +51,12 @@ const routes = (isAuth: boolean): RouteObject[] => [
     ],
   },
   {
-    path: "/sign-up",
-    element: !isAuth ? <SignUp /> : <Navigate to="/" />,
-  },
-  {
-    path: "/sign-in",
-    element: !isAuth ? <SignIn /> : <Navigate to="/" />,
+    path: "/",
+    element: !isAuth ? <AuthLayout /> : <Navigate to="/" />,
+    children: [
+      { path: "/sign-in", element: <SignIn /> },
+      { path: "/sign-up", element: <SignUp /> },
+    ],
   },
 ];
 
