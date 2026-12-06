@@ -1,15 +1,26 @@
 import { useState } from "react";
 import { Link, NavLink, Outlet, useParams } from "react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { LinkIcon, MapPinIcon } from "@heroicons/react/24/outline";
+import { LinkIcon, MapPinIcon, CameraIcon } from "@heroicons/react/24/outline";
 import { followUser, unfollowUser } from "../lib/api-client";
 import { classNames, formatURL } from "../utils/format";
 import { currentUserOptions, getUserOptions } from "../utils/query-options";
-import ProfileEditForm from "../components/ProfileEditForm";
 import { ProfileContext } from "../contexts/ProfileContext";
+import ProfileEditForm from "../components/ProfileEditForm";
+import ImageUploadForm from "./ImageUploadForm";
+
+interface FormOptions {
+  isOpen: boolean;
+  mode: "PROFILE" | "AVATAR" | null;
+}
+
+const initialFormOptions: FormOptions = {
+  isOpen: false,
+  mode: null,
+};
 
 const ProfileLayout = () => {
-  const [isOpen, setIsOpen] = useState(false);
+  const [formOptions, setFormOptions] = useState(initialFormOptions);
 
   const { userId } = useParams();
   const queryClient = useQueryClient();
@@ -56,9 +67,13 @@ const ProfileLayout = () => {
     },
   });
 
-  const handleOpen = () => setIsOpen(true);
+  const handleProfileFormOpen = () =>
+    setFormOptions({ isOpen: true, mode: "PROFILE" });
 
-  const handleClose = () => setIsOpen(false);
+  const handleAvatarFormOpen = () =>
+    setFormOptions({ isOpen: true, mode: "AVATAR" });
+
+  const handleClose = () => setFormOptions(initialFormOptions);
 
   const handleFollowToggle = () => {
     mutation.mutate(Number(userId));
@@ -86,12 +101,23 @@ const ProfileLayout = () => {
             <div className="flex min-w-0 flex-1 items-center justify-end pb-1">
               <div className="flex flex-row justify-stretch space-x-4">
                 {isCurrentUser ? (
-                  <button
-                    onClick={handleOpen}
-                    className="inline-flex cursor-pointer items-center rounded-full bg-white px-4 py-2 text-sm font-semibold text-black shadow-xs outline-1 outline-offset-1 outline-black hover:bg-black/10 focus-visible:outline-2 focus-visible:outline-offset-2 dark:bg-black dark:text-white dark:shadow-none dark:outline-white dark:hover:bg-white/10"
-                  >
-                    Edit profile
-                  </button>
+                  <>
+                    <button
+                      onClick={handleAvatarFormOpen}
+                      className="inline-flex min-w-9 cursor-pointer items-center justify-center rounded-full bg-white text-sm font-semibold text-black shadow-xs outline-1 outline-offset-1 outline-black hover:bg-black/10 focus-visible:outline-2 focus-visible:outline-offset-2 sm:px-4 sm:py-2 dark:bg-black dark:text-white dark:shadow-none dark:outline-white dark:hover:bg-white/10"
+                    >
+                      <span className="sr-only sm:not-sr-only">
+                        Upload avatar
+                      </span>
+                      <CameraIcon className="size-5 text-white sm:hidden" />
+                    </button>
+                    <button
+                      onClick={handleProfileFormOpen}
+                      className="inline-flex cursor-pointer items-center rounded-full bg-white px-4 py-2 text-sm font-semibold text-black shadow-xs outline-1 outline-offset-1 outline-black hover:bg-black/10 focus-visible:outline-2 focus-visible:outline-offset-2 dark:bg-black dark:text-white dark:shadow-none dark:outline-white dark:hover:bg-white/10"
+                    >
+                      Edit profile
+                    </button>
+                  </>
                 ) : (
                   <button
                     onClick={handleFollowToggle}
@@ -265,7 +291,13 @@ const ProfileLayout = () => {
 
       <ProfileEditForm
         initialData={user}
-        isOpen={isOpen}
+        isOpen={formOptions.isOpen && formOptions.mode === "PROFILE"}
+        onClose={handleClose}
+      />
+
+      <ImageUploadForm
+        initialImage={user.profileImageUrl}
+        isOpen={formOptions.isOpen && formOptions.mode === "AVATAR"}
         onClose={handleClose}
       />
     </>

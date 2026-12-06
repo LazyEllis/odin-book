@@ -10,16 +10,20 @@ import type {
 
 const baseURL = import.meta.env.VITE_API_URL || "http://localhost:3000";
 
-const request = async (endpoint: string, options: RequestInit = {}) => {
+const request = async (
+  endpoint: string,
+  options: RequestInit = {},
+  multipart?: boolean,
+) => {
   const url = baseURL + endpoint;
 
-  options.headers = {
-    "Content-Type": "application/json",
-  };
+  if (!multipart) {
+    options.headers = { "Content-Type": "application/json" };
+  }
 
   const token = localStorage.getItem("token");
   if (token) {
-    options.headers.Authorization = `Bearer ${token}`;
+    options.headers = { ...options.headers, Authorization: `Bearer ${token}` };
   }
 
   const response = await fetch(url, options);
@@ -48,6 +52,9 @@ export const getCurrentUser = (): Promise<UserPublic> => request("/users/me");
 
 export const updateCurrentUser = (userData: UserUpdate): Promise<UserPublic> =>
   request("/users/me", { method: "PUT", body: JSON.stringify(userData) });
+
+export const uploadProfileImage = (formData: FormData): Promise<UserPublic> =>
+  request("/users/me/profile_image", { method: "PUT", body: formData }, true);
 
 export const createPost = (postData: PostCreate): Promise<PostPublic> =>
   request("/posts", { method: "POST", body: JSON.stringify(postData) });
