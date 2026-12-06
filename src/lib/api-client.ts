@@ -105,6 +105,9 @@ export const getUserReplies = (userId: number): Promise<PostPublic[]> =>
 export const getUserReposts = (userId: number): Promise<PostPublic[]> =>
   request(`/users/${userId}/reposts`);
 
+export const getUserLikes = (userId: number): Promise<PostPublic[]> =>
+  request(`/users/${userId}/likes`);
+
 export const getUserFollowing = (userId: number): Promise<UserPublic[]> =>
   request(`/users/${userId}/following`);
 

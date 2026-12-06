@@ -1,33 +1,23 @@
 import { useState } from "react";
-import { Link, NavLink, useLocation, useParams } from "react-router";
+import { Link, NavLink, Outlet, useParams } from "react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { LinkIcon, MapPinIcon } from "@heroicons/react/24/outline";
 import { followUser, unfollowUser } from "../lib/api-client";
 import { classNames, formatURL } from "../utils/format";
-import {
-  currentUserOptions,
-  getUserOptions,
-  getUserPostsOptions,
-} from "../utils/query-options";
-import ProfilePostList from "../components/ProfilePostList";
+import { currentUserOptions, getUserOptions } from "../utils/query-options";
 import ProfileEditForm from "../components/ProfileEditForm";
+import { ProfileContext } from "../contexts/ProfileContext";
 
-const Profile = () => {
+const ProfileLayout = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   const { userId } = useParams();
-  const location = useLocation();
   const queryClient = useQueryClient();
 
   const userOptions = getUserOptions(Number(userId));
-  const userPostsOptions = getUserPostsOptions(
-    Number(userId),
-    location.pathname,
-  );
 
   const { data: currentUser } = useQuery(currentUserOptions);
   const { isPending, error, data: user } = useQuery(userOptions);
-  const userPostsQuery = useQuery(userPostsOptions);
 
   const mutation = useMutation({
     mutationFn: user?.connectionStatus.isFollowing ? unfollowUser : followUser,
@@ -244,18 +234,33 @@ const Profile = () => {
                 </div>
               )}
             </NavLink>
+            <NavLink
+              to={`/users/${user.id}/likes`}
+              className="flex h-13.25 min-w-14 grow flex-col items-center justify-end px-4 hover:bg-black/10 dark:hover:bg-white/10"
+            >
+              {({ isActive }) => (
+                <div
+                  className={classNames(
+                    "relative flex h-full items-center justify-center py-4",
+                    isActive
+                      ? "font-bold text-black dark:text-white"
+                      : "text-gray-500 dark:text-gray-400",
+                  )}
+                >
+                  <div>Likes</div>
+                  {isActive && (
+                    <div className="bg-primary absolute bottom-0 h-1 w-full min-w-14 self-center rounded-full"></div>
+                  )}
+                </div>
+              )}
+            </NavLink>
           </nav>
         </div>
       </header>
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-        <ProfilePostList
-          isPending={userPostsQuery.isPending}
-          error={userPostsQuery.error}
-          posts={userPostsQuery.data}
-          queryKey={userPostsOptions.queryKey}
-          user={user}
-          isCurrentUser={isCurrentUser}
-        />
+        <ProfileContext value={{ isCurrentUser }}>
+          <Outlet />
+        </ProfileContext>
       </div>
 
       <ProfileEditForm
@@ -267,4 +272,4 @@ const Profile = () => {
   );
 };
 
-export default Profile;
+export default ProfileLayout;

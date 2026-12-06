@@ -60,15 +60,8 @@ export const getConfirmationContent = (
     };
 };
 
-export const pastTense = (resource: string) => {
-  if (resource === "posts") {
-    return "posted";
-  } else if (resource === "replies") {
-    return "replied";
-  } else {
-    return "reposted";
-  }
-};
+export const pastTense = (word: string) =>
+  !word.endsWith("es") ? `${word.slice(0, -1)}ed` : `${word.slice(0, -1)}d`;
 
 export const continuousTense = (word: string) =>
   word.endsWith("e") ? `${word.slice(0, -1)}ing...` : `${word}ing...`;

@@ -1,16 +1,18 @@
 import { Navigate, type RouteObject } from "react-router";
 import AppLayout from "./components/AppLayout";
 import PostActivityLayout from "./components/PostActivityLayout";
+import ProfileLayout from "./components/ProfileLayout";
 import SignUp from "./pages/SignUp";
 import SignIn from "./pages/SignIn";
 import Home from "./pages/Home";
-import Profile from "./pages/Profile";
 import History from "./pages/History";
 import Users from "./pages/Users";
 import Follows from "./pages/Follows";
 import Post from "./pages/Post";
 import PostQuotes from "./pages/PostQuotes";
 import PostEngagers from "./pages/PostEngagers";
+import UserPosts from "./pages/UserPosts";
+import UserInteractions from "./pages/UserInteractions";
 
 const routes = (isAuth: boolean): RouteObject[] => [
   {
@@ -19,9 +21,16 @@ const routes = (isAuth: boolean): RouteObject[] => [
     children: [
       { index: true, element: <Home /> },
       { path: "/users", element: <Users /> },
-      { path: "/users/:userId", element: <Profile /> },
-      { path: "/users/:userId/replies", element: <Profile /> },
-      { path: "/users/:userId/reposts", element: <Profile /> },
+      {
+        path: "/users/:userId",
+        element: <ProfileLayout />,
+        children: [
+          { index: true, element: <UserPosts /> },
+          { path: "replies", element: <UserInteractions /> },
+          { path: "reposts", element: <UserInteractions /> },
+          { path: "likes", element: <UserInteractions /> },
+        ],
+      },
       { path: "/users/:userId/following", element: <Follows /> },
       { path: "/users/:userId/followers", element: <Follows /> },
       { path: "/posts/:postId", element: <Post /> },

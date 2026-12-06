@@ -11,6 +11,7 @@ import {
   getUserById,
   getUserFollowers,
   getUserFollowing,
+  getUserLikes,
   getUserPosts,
   getUserReplies,
   getUserReposts,
@@ -34,21 +35,27 @@ export const getUserOptions = (userId: number) =>
     queryFn: () => getUserById(Number(userId)),
   });
 
-export const getUserPostsOptions = (userId: number, path: string) => {
-  if (path === `/users/${userId}`) {
-    return queryOptions({
-      queryKey: ["users", userId, "posts"],
-      queryFn: () => getUserPosts(userId),
-    });
-  } else if (path === `/users/${userId}/replies`) {
+export const getUserPostsOptions = (userId: number) =>
+  queryOptions({
+    queryKey: ["users", userId, "posts"],
+    queryFn: () => getUserPosts(userId),
+  });
+
+export const getUserInteractionsOptions = (userId: number, path: string) => {
+  if (path === "replies") {
     return queryOptions({
       queryKey: ["users", userId, "replies"],
       queryFn: () => getUserReplies(userId),
     });
-  } else {
+  } else if (path === "reposts") {
     return queryOptions({
       queryKey: ["users", userId, "reposts"],
       queryFn: () => getUserReposts(userId),
+    });
+  } else {
+    return queryOptions({
+      queryKey: ["users", userId, "likes"],
+      queryFn: () => getUserLikes(userId),
     });
   }
 };
