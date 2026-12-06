@@ -3,12 +3,12 @@ import { Link, useNavigate } from "react-router";
 import { useMutation } from "@tanstack/react-query";
 import { createUser } from "../lib/api-client";
 import type { InputProps } from "../interfaces/props";
+import type { UserCreate } from "../interfaces/api";
 import Input from "../components/Input";
 import Loader from "../components/Loader";
 import ErrorAlert from "../components/ErrorAlert";
-import type { UserCreate } from "../interfaces/api";
 
-const inputFields: InputProps[] = [
+const inputFields: InputProps<keyof UserCreate>[] = [
   { name: "name", label: "Name", type: "text" },
   { name: "username", label: "Username", type: "text" },
   { name: "password", label: "Password", type: "password" },
@@ -57,7 +57,7 @@ const SignUp = () => {
             <Input
               {...field}
               required
-              value={formData[field.name as keyof UserCreate]}
+              value={formData[field.name]}
               onChange={handleChange}
               key={field.name}
             />

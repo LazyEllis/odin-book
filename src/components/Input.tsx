@@ -1,7 +1,7 @@
 import type { FC } from "react";
 import type { InputProps } from "../interfaces/props";
 
-const Input: FC<InputProps> = ({ name, label, ...props }) => (
+const Input: FC<InputProps<string>> = ({ name, label, ...props }) => (
   <div>
     <label
       htmlFor={name}

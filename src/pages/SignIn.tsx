@@ -9,7 +9,7 @@ import Loader from "../components/Loader";
 import ErrorAlert from "../components/ErrorAlert";
 import useAuth from "../hooks/useAuth";
 
-const inputFields: InputProps[] = [
+const inputFields: InputProps<keyof Credentials>[] = [
   { name: "username", label: "Username", type: "text" },
   { name: "password", label: "Password", type: "password" },
 ];
@@ -51,7 +51,7 @@ const SignIn = () => {
             <Input
               {...field}
               required
-              value={formData[field.name as keyof Credentials]}
+              value={formData[field.name]}
               onChange={handleChange}
               key={field.name}
             />

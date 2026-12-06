@@ -16,7 +16,9 @@ interface Props {
   onClose: () => void;
 }
 
-const inputFields: (InputProps | TextareaProps)[] = [
+const inputFields: (
+  InputProps<keyof UserUpdate> | TextareaProps<keyof UserUpdate>
+)[] = [
   { name: "name", label: "Name", type: "text", required: true },
   { name: "username", label: "Username", type: "text", required: true },
   { name: "description", label: "Description", variant: "textarea", rows: 3 },
@@ -71,14 +73,14 @@ const ProfileEditForm: FC<Props> = ({ initialData, isOpen, onClose }) => {
         field.variant === "textarea" ? (
           <Textarea
             {...field}
-            value={formData[field.name as keyof UserUpdate] || ""}
+            value={formData[field.name] || ""}
             onChange={handleChange}
             key={field.name}
           />
         ) : (
           <Input
             {...field}
-            value={formData[field.name as keyof UserUpdate] || ""}
+            value={formData[field.name] || ""}
             onChange={handleChange}
             key={field.name}
           />

@@ -1,7 +1,7 @@
 import type { FC } from "react";
 import type { TextareaProps } from "../interfaces/props";
 
-const Textarea: FC<TextareaProps> = ({ name, label, ...props }) => (
+const Textarea: FC<TextareaProps<string>> = ({ name, label, ...props }) => (
   <div>
     <label
       htmlFor={name}
