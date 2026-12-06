@@ -4,6 +4,7 @@ import { createPost } from "../lib/api-client";
 import {
   getPostOptions,
   getRepliesOptions,
+  getUserInteractionsOptions,
   getUserPostsOptions,
   postListOptions,
 } from "../utils/query-options";
@@ -37,10 +38,7 @@ const PostForm: FC<Props> = ({ isOpen, onClose, formOptions }) => {
   const mutation = useMutation({
     mutationFn: createPost,
     onSuccess: (post) => {
-      const userPostsOptions = getUserPostsOptions(
-        post.author.id,
-        `/users/${post.author.id}`,
-      );
+      const userPostsOptions = getUserPostsOptions(post.author.id);
 
       // Updates the timeline and profile post lists with the created post
       queryClient.setQueryData(postListOptions.queryKey, (posts) =>
@@ -53,9 +51,9 @@ const PostForm: FC<Props> = ({ isOpen, onClose, formOptions }) => {
       if (post.repliedTo) {
         const postOptions = getPostOptions(post.repliedTo.id);
         const repliesOptions = getRepliesOptions(post.repliedTo.id);
-        const userRepliesOptions = getUserPostsOptions(
+        const userRepliesOptions = getUserInteractionsOptions(
           post.author.id,
-          `/users/${post.author.id}/replies`,
+          "replies",
         );
 
         // Updates the parent post's reply count if the created post is a reply
