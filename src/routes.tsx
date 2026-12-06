@@ -13,11 +13,13 @@ import PostQuotes from "./pages/PostQuotes";
 import PostEngagers from "./pages/PostEngagers";
 import UserPosts from "./pages/UserPosts";
 import UserInteractions from "./pages/UserInteractions";
+import NotFound from "./pages/NotFound";
 
 const routes = (isAuth: boolean): RouteObject[] => [
   {
     path: "/",
     element: isAuth ? <AppLayout /> : <Navigate to="/sign-in" />,
+    errorElement: <NotFound />,
     children: [
       { index: true, element: <Home /> },
       { path: "/users", element: <Users /> },
