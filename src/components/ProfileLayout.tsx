@@ -1,7 +1,13 @@
 import { useState } from "react";
 import { Link, NavLink, Outlet, useParams } from "react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { LinkIcon, MapPinIcon, CameraIcon } from "@heroicons/react/24/outline";
+import {
+  LinkIcon,
+  MapPinIcon,
+  CameraIcon,
+  CalendarIcon,
+} from "@heroicons/react/24/outline";
+import { format } from "date-fns";
 import { followUser, unfollowUser } from "../lib/api-client";
 import { classNames, formatURL } from "../utils/format";
 import { currentUserOptions, getUserOptions } from "../utils/query-options";
@@ -155,29 +161,33 @@ const ProfileLayout = () => {
               {user.description}
             </div>
           )}
-          {(user.location || user.description) && (
-            <div className="mt-3 flex flex-wrap gap-x-3">
-              {user.location && (
-                <div className="flex items-center text-gray-500 dark:text-gray-400">
-                  <MapPinIcon className="mr-1 size-4.75" />
-                  <div>{user.location}</div>
-                </div>
-              )}
-              {user.url && (
-                <div className="flex items-center text-gray-500 dark:text-gray-400">
-                  <LinkIcon className="mr-1 size-4.75" />
-                  <a
-                    href={user.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-primary hover:underline"
-                  >
-                    {formatURL(user.url)}
-                  </a>
-                </div>
-              )}
+
+          <div className="mt-3 flex flex-wrap gap-x-3">
+            {user.location && (
+              <div className="flex items-center text-gray-500 dark:text-gray-400">
+                <MapPinIcon className="mr-1 size-4.75" />
+                <div>{user.location}</div>
+              </div>
+            )}
+            {user.url && (
+              <div className="flex items-center text-gray-500 dark:text-gray-400">
+                <LinkIcon className="mr-1 size-4.75" />
+                <a
+                  href={user.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-primary hover:underline"
+                >
+                  {formatURL(user.url)}
+                </a>
+              </div>
+            )}
+            <div className="flex items-center text-gray-500 dark:text-gray-400">
+              <CalendarIcon className="mr-1 size-4.75" />
+              <div>Joined {format(user.createdAt, "MMMM y")}</div>
             </div>
-          )}
+          </div>
+
           <div className="mt-3 flex gap-x-3">
             <Link
               to={`/users/${user.id}/following`}
