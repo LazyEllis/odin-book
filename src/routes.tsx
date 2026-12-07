@@ -15,6 +15,7 @@ import PostEngagers from "./pages/PostEngagers";
 import UserPosts from "./pages/UserPosts";
 import UserInteractions from "./pages/UserInteractions";
 import NotFound from "./pages/NotFound";
+import OAuth from "./pages/OAuth";
 
 const routes = (isAuth: boolean): RouteObject[] => [
   {
@@ -57,6 +58,10 @@ const routes = (isAuth: boolean): RouteObject[] => [
       { path: "/sign-in", element: <SignIn /> },
       { path: "/sign-up", element: <SignUp /> },
     ],
+  },
+  {
+    path: "/oauth/callback",
+    element: !isAuth ? <OAuth /> : <Navigate to="/" />,
   },
 ];
 

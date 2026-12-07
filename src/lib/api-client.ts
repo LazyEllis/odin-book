@@ -1,5 +1,6 @@
 import type {
   Credentials,
+  OAuthCredentials,
   PostCreate,
   PostPublic,
   Token,
@@ -39,6 +40,14 @@ const request = async (
 
 export const generateToken = (credentials: Credentials): Promise<Token> =>
   request("/auth/token", { method: "POST", body: JSON.stringify(credentials) });
+
+export const generateOAuthToken = (
+  credentials: OAuthCredentials,
+): Promise<Token> =>
+  request("/auth/exchange", {
+    method: "POST",
+    body: JSON.stringify(credentials),
+  });
 
 export const createUser = (userData: UserCreate): Promise<UserPublic> =>
   request("/users", { method: "POST", body: JSON.stringify(userData) });

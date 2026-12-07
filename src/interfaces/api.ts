@@ -41,6 +41,10 @@ export interface Token {
   token: string;
 }
 
+export interface OAuthCredentials {
+  code: string;
+}
+
 interface Author {
   id: number;
   name: string;
