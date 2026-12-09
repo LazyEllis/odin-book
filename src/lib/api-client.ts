@@ -70,6 +70,9 @@ export const createPost = (postData: PostCreate): Promise<PostPublic> =>
 
 export const listPosts = (): Promise<PostPublic[]> => request("/posts");
 
+export const searchPosts = (query: string): Promise<PostPublic[]> =>
+  request(`/posts/search?query=${query}`);
+
 export const getPostById = (postId: number): Promise<PostPublic> =>
   request(`/posts/${postId}`);
 

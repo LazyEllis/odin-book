@@ -17,6 +17,7 @@ import {
   getUserReposts,
   listPosts,
   listUsers,
+  searchPosts,
 } from "../lib/api-client";
 
 export const userListOptions = queryOptions({
@@ -75,6 +76,13 @@ export const postListOptions = queryOptions({
   queryKey: ["posts"],
   queryFn: listPosts,
 });
+
+export const getPostSearchOptions = (query: string) =>
+  queryOptions({
+    queryKey: ["posts", { query }],
+    queryFn: () => searchPosts(query),
+    enabled: Boolean(query),
+  });
 
 export const getPostOptions = (postId: number) =>
   queryOptions({

@@ -16,6 +16,7 @@ import UserPosts from "./pages/UserPosts";
 import UserInteractions from "./pages/UserInteractions";
 import NotFound from "./pages/NotFound";
 import OAuth from "./pages/OAuth";
+import Explore from "./pages/Explore";
 
 const routes = (isAuth: boolean): RouteObject[] => [
   {
@@ -49,6 +50,7 @@ const routes = (isAuth: boolean): RouteObject[] => [
       },
       { path: "/history", element: <History /> },
       { path: "/history/likes", element: <History /> },
+      { path: "/explore", element: <Explore /> },
     ],
   },
   {
