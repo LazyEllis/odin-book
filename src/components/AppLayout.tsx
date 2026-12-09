@@ -180,7 +180,7 @@ const AppLayout = () => {
         </aside>
 
         <nav
-          className="pointer-events-auto flex h-14 max-h-[16vh] flex-row border-t border-black/10 dark:border-white/20 dark:bg-black"
+          className="pointer-events-auto flex h-14 max-h-[16vh] flex-row border-t border-black/10 bg-white dark:border-white/20 dark:bg-black"
           aria-label="primary"
         >
           <NavLink

@@ -115,7 +115,7 @@ const ProfileLayout = () => {
                       <span className="sr-only sm:not-sr-only">
                         Upload avatar
                       </span>
-                      <CameraIcon className="size-5 text-white sm:hidden" />
+                      <CameraIcon className="size-5 text-black sm:hidden dark:text-white" />
                     </button>
                     <button
                       onClick={handleProfileFormOpen}
@@ -208,7 +208,7 @@ const ProfileLayout = () => {
               </span>
             </Link>
           </div>
-          <nav className="mt-4 flex overflow-x-auto border-b border-white/20">
+          <nav className="mt-4 flex overflow-x-auto border-b border-black/10 dark:border-white/20">
             <NavLink
               to={`/users/${user.id}`}
               end

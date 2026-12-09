@@ -7,7 +7,7 @@ const PostActivityLayout = () => {
   return (
     <>
       <h1 className="sr-only">Post Activity</h1>
-      <nav className="flex items-center border-b border-white/20">
+      <nav className="flex items-center border-b border-black/10 dark:border-white/20">
         <NavLink
           to={`/posts/${postId}/quotes`}
           className="flex h-13.25 min-w-14 grow flex-col items-center justify-end px-4 hover:bg-black/10 dark:hover:bg-white/10"
