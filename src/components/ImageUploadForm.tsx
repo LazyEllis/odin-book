@@ -1,7 +1,13 @@
 import { useState, type ChangeEvent, type FC, type SubmitEvent } from "react";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useParams } from "react-router";
-import { currentUserOptions, getUserOptions } from "../utils/query-options";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import {
+  currentUserOptions,
+  getUserInteractionsOptions,
+  getUserOptions,
+  getUserPostsOptions,
+} from "../utils/query-options";
+import { updateProfileQuery } from "../utils/query-updaters";
 import { uploadProfileImage } from "../lib/api-client";
 import DialogForm from "./DialogForm";
 import ErrorAlert from "./ErrorAlert";
@@ -18,12 +24,34 @@ const ImageUploadForm: FC<Props> = ({ initialImage, isOpen, onClose }) => {
   const { userId } = useParams();
   const queryClient = useQueryClient();
   const userOptions = getUserOptions(Number(userId));
+  const userPostsOptions = getUserPostsOptions(Number(userId));
+  const userRepliesOptions = getUserInteractionsOptions(
+    Number(userId),
+    "replies",
+  );
+  const userRepostsOptions = getUserInteractionsOptions(
+    Number(userId),
+    "reposts",
+  );
+  const userLikesOptions = getUserInteractionsOptions(Number(userId), "likes");
 
   const mutation = useMutation({
     mutationFn: uploadProfileImage,
     onSuccess: (updatedUser) => {
       queryClient.setQueryData(currentUserOptions.queryKey, updatedUser);
       queryClient.setQueryData(userOptions.queryKey, updatedUser);
+      queryClient.setQueryData(userPostsOptions.queryKey, (posts) =>
+        updateProfileQuery(posts, updatedUser),
+      );
+      queryClient.setQueryData(userRepliesOptions.queryKey, (posts) =>
+        updateProfileQuery(posts, updatedUser),
+      );
+      queryClient.setQueryData(userRepostsOptions.queryKey, (posts) =>
+        updateProfileQuery(posts, updatedUser),
+      );
+      queryClient.setQueryData(userLikesOptions.queryKey, (posts) =>
+        updateProfileQuery(posts, updatedUser),
+      );
       onClose();
     },
   });

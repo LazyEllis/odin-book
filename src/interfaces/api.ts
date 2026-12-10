@@ -45,7 +45,7 @@ export interface OAuthCredentials {
   code: string;
 }
 
-interface Author {
+export interface Author {
   id: number;
   name: string;
   username: string;
