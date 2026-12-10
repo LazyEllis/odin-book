@@ -1,7 +1,7 @@
 import { differenceInSeconds, isThisYear, format } from "date-fns";
 
 const ONE_SECOND = 1;
-const ONE_MINUTE = 60;
+const ONE_MINUTE = 60 * ONE_SECOND;
 const ONE_HOUR = 60 * ONE_MINUTE;
 const ONE_DAY = 24 * ONE_HOUR;
 const ONE_WEEK = 7 * ONE_DAY;
