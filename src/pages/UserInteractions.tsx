@@ -6,7 +6,7 @@ import {
 } from "../utils/query-options";
 import { useProfile } from "../hooks/useProfile";
 import TimelinePost from "../components/TimelinePost";
-import { pastTense } from "../utils/format";
+import { pastTense } from "../utils/string";
 
 const UserInteractions = () => {
   const { userId } = useParams();

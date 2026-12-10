@@ -4,7 +4,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { MapPinIcon } from "@heroicons/react/24/solid";
 import type { PostPublic } from "../interfaces/api";
 import type { QueryKey } from "../interfaces/props";
-import { formatTimestamp } from "../utils/format";
+import { formatTimestamp } from "../utils/date";
 import {
   bookmarkPost,
   likePost,

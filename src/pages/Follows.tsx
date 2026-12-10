@@ -1,7 +1,7 @@
 import { NavLink, useParams } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import { getUserFollowsOptions, getUserOptions } from "../utils/query-options";
-import { classNames } from "../utils/format";
+import { classNames } from "../utils/string";
 import FollowsUserList from "../components/FollowsUserList";
 
 const Follows = () => {

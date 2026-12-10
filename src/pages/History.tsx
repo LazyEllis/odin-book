@@ -1,6 +1,6 @@
 import { NavLink } from "react-router";
 import { BookmarkIcon, HeartIcon } from "@heroicons/react/24/outline";
-import { classNames } from "../utils/format";
+import { classNames } from "../utils/string";
 import HistoryPostList from "../components/HistoryPostList";
 
 const History = () => (

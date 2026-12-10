@@ -6,7 +6,7 @@ import {
   DialogTitle,
 } from "@headlessui/react";
 import { XMarkIcon } from "@heroicons/react/24/outline";
-import { continuousTense } from "../utils/format";
+import { continuousTense } from "../utils/string";
 import Loader from "./Loader";
 
 interface Props {

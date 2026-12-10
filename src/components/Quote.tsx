@@ -1,7 +1,7 @@
 import type { FC } from "react";
-import type { PostReference } from "../interfaces/api";
 import { Link } from "react-router";
-import { formatTimestamp } from "../utils/format";
+import type { PostReference } from "../interfaces/api";
+import { formatTimestamp } from "../utils/date";
 
 interface Props {
   post: PostReference;

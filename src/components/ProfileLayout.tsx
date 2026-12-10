@@ -9,7 +9,7 @@ import {
 } from "@heroicons/react/24/outline";
 import { format } from "date-fns";
 import { followUser, unfollowUser } from "../lib/api-client";
-import { classNames, formatURL } from "../utils/format";
+import { classNames, formatURL } from "../utils/string";
 import { currentUserOptions, getUserOptions } from "../utils/query-options";
 import { ProfileContext } from "../contexts/ProfileContext";
 import ProfileEditForm from "../components/ProfileEditForm";

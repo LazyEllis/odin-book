@@ -8,7 +8,7 @@ import {
   PencilSquareIcon,
 } from "@heroicons/react/24/outline";
 import type { PostPublic } from "../interfaces/api";
-import { classNames } from "../utils/format";
+import { classNames } from "../utils/string";
 import { usePostForm } from "../hooks/usePostForm";
 
 interface Props {

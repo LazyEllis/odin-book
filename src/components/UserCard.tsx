@@ -5,7 +5,7 @@ import type { UserPublic } from "../interfaces/api";
 import type { QueryKey } from "../interfaces/props";
 import { followUser, unfollowUser } from "../lib/api-client";
 import { currentUserOptions } from "../utils/query-options";
-import { classNames } from "../utils/format";
+import { classNames } from "../utils/string";
 
 interface Props {
   user: UserPublic;

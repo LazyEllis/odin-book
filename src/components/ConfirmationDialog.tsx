@@ -9,11 +9,8 @@ import {
 } from "@headlessui/react";
 import { deletePost, pinPost, unpinPost } from "../lib/api-client";
 import { currentUserOptions, getUserOptions } from "../utils/query-options";
-import {
-  classNames,
-  continuousTense,
-  getConfirmationContent,
-} from "../utils/format";
+import { classNames, continuousTense } from "../utils/string";
+import { getConfirmationContent } from "../utils/confirmation";
 import type { ConfirmationAction } from "../interfaces/props";
 import Loader from "./Loader";
 

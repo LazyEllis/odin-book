@@ -1,5 +1,5 @@
 import type { FC } from "react";
-import { classNames } from "../utils/format";
+import { classNames } from "../utils/string";
 
 interface Props {
   isButton?: boolean;

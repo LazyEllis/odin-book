@@ -20,7 +20,7 @@ import {
 } from "@heroicons/react/24/outline";
 import { HomeIcon as HomeSolidIcon } from "@heroicons/react/24/solid";
 import { currentUserOptions } from "../utils/query-options";
-import { classNames } from "../utils/format";
+import { classNames } from "../utils/string";
 import type { ConfirmationAction } from "../interfaces/props";
 import { PostFormContext } from "../contexts/PostFormContext";
 import { ConfirmationDialogContext } from "../contexts/ConfirmationDialogContext";

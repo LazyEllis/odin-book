@@ -1,5 +1,5 @@
 import { NavLink, Outlet, useParams } from "react-router";
-import { classNames } from "../utils/format";
+import { classNames } from "../utils/string";
 
 const PostActivityLayout = () => {
   const { postId } = useParams();

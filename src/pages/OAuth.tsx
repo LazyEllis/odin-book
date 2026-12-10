@@ -3,7 +3,7 @@ import { Link, useSearchParams } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import { XMarkIcon } from "@heroicons/react/24/outline";
 import { generateOAuthToken } from "../lib/api-client";
-import { classNames } from "../utils/format";
+import { classNames } from "../utils/string";
 import useAuth from "../hooks/useAuth";
 import Loader from "../components/Loader";
 
